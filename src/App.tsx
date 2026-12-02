@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CommissionSection } from './components/CommissionSection';
 import { CursorFollower } from './components/CursorFollower';
 import { Hero } from './components/Hero';
-import { InteractiveBackground, type BackgroundMode } from './components/InteractiveBackground';
+import { InteractiveBackground } from './components/InteractiveBackground';
 import { Navbar } from './components/Navbar';
 import { ProjectShowcase } from './components/ProjectShowcase';
 import { StackSection } from './components/StackSection';
@@ -23,7 +23,6 @@ export function App() {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [copiedHandle, setCopiedHandle] = useState(false);
   const [copiedTemplate, setCopiedTemplate] = useState(false);
-  const [bgMode, setBgMode] = useState<BackgroundMode>('swarm');
 
   const visibleProjects = useMemo(
     () => filterProjects(PROJECTS, selectedCategory),
@@ -77,18 +76,13 @@ export function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#07080A] text-[#F3F5F8]">
-      <InteractiveBackground mode={bgMode} />
+      <InteractiveBackground mode="swarm" />
       <CursorFollower />
 
       <div className="relative z-10">
         <Navbar copiedHandle={copiedHandle} onCopyHandle={handleCopyDiscord} />
         <main>
-          <Hero
-            copiedHandle={copiedHandle}
-            onCopyHandle={handleCopyDiscord}
-            bgMode={bgMode}
-            onChangeBgMode={setBgMode}
-          />
+          <Hero copiedHandle={copiedHandle} onCopyHandle={handleCopyDiscord} />
           <StudiosSection />
           <ProjectShowcase
             selectedCategory={selectedCategory}

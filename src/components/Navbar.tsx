@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { href: '#studios', id: 'studios', label: 'Studios' },
   { href: '#work', id: 'work', label: 'Work' },
   { href: '#stack', id: 'stack', label: 'Stack' },
-  { href: '#commissions', id: 'commissions', label: 'Commissions' },
+  { href: '#commissions', id: 'commissions', label: 'Rates' },
 ] as const;
 
 export function Navbar({ copiedHandle, onCopyHandle }: NavbarProps) {

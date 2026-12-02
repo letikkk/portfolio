@@ -5,6 +5,7 @@ import {
   OPEN_SOURCE_REPOS,
   PROFILE,
   PROJECTS,
+  RATE_TIERS,
   ROBLOX_GROUPS,
   STACK_GROUPS,
   filterProjects,
@@ -36,7 +37,9 @@ describe('portfolio data contract', () => {
       expect(group.memberCount).toBeGreaterThan(0);
     }
 
-    expect(OPEN_SOURCE_REPOS.length).toBeGreaterThanOrEqual(3);
+    expect(OPEN_SOURCE_REPOS.length).toBeGreaterThanOrEqual(4);
+    expect(OPEN_SOURCE_REPOS[0].name).toBe('letiks-hitbox-v2');
+    expect(OPEN_SOURCE_REPOS[0].featured).toBe(true);
     for (const repo of OPEN_SOURCE_REPOS) {
       expect(repo.url).toMatch(/^https:\/\/github\.com\/letikkk\//);
     }
@@ -78,10 +81,18 @@ describe('portfolio data contract', () => {
     expect(allItems).toContain('Rojo');
     expect(allItems).toContain('ECS');
 
-    expect(COMMISSION_TERMS.acceptedCurrencies).toEqual(['USD', 'Robux']);
+    expect(RATE_TIERS).toHaveLength(3);
+    expect(RATE_TIERS.map((tier) => tier.price)).toEqual(['$25 - $40', 'From $150', 'From $600']);
+    expect(COMMISSION_TERMS.acceptedCurrencies).toEqual([
+      'USD (preferred)',
+      'Robux (DevEx rate)',
+    ]);
+    expect(COMMISSION_TERMS.paymentStructure).toMatch(/50% upfront/i);
+    expect(COMMISSION_TERMS.deliveryStandards.length).toBeGreaterThanOrEqual(3);
     expect(COMMISSION_TERMS.outOfScope).toContain('Vehicles');
     expect(COMMISSION_TERMS.outOfScope.some((item) => /gun/i.test(item))).toBe(true);
     expect(DISCORD_BRIEF_TEMPLATE).toContain('Scope:');
+    expect(DISCORD_BRIEF_TEMPLATE).toContain('Stack:');
   });
 });
 

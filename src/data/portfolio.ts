@@ -30,6 +30,16 @@ export interface OpenSourceRepo {
   label: string;
   description: string;
   url: string;
+  featured?: boolean;
+}
+
+export interface RateTier {
+  id: string;
+  title: string;
+  price: string;
+  cadence: string;
+  summary: string;
+  highlight?: boolean;
 }
 
 export interface StackGroup {
@@ -51,8 +61,9 @@ export const PROFILE = {
   boostyHandle: 'letikcomms',
   boostyUrl: 'https://boosty.to/letikcomms',
   commissionsOpen: true,
-  headline: 'Modular Luau systems built for live Roblox games.',
-  bio: 'Full-stack Roblox scripter with 4 years of production experience and contributions to 25M+ visit titles. Clean client-server architecture, responsive UI flows, and scalable gameplay loops.',
+  hourlyRateLabel: '$25-$40/hr',
+  headline: 'Modular Luau and Roblox-TS systems built for live games.',
+  bio: 'Full-stack Roblox scripter with 4 years of production experience and contributions to 25M+ visit titles. Modular Luau and Roblox-TS architecture, server-authoritative gameplay loops, and Rojo + Git studio workflows.',
 } as const;
 
 export const ROBLOX_GROUPS: StudioGroup[] = [
@@ -89,6 +100,14 @@ export const STUDIO_ARCHIVE_NOTE =
   'Most legacy games under these studios have since been retired or removed, so group pages and member counts serve as live verification of past team roles.';
 
 export const OPEN_SOURCE_REPOS: OpenSourceRepo[] = [
+  {
+    name: 'letiks-hitbox-v2',
+    label: "Letik's Hitbox V2",
+    description:
+      'Strict-typed Luau hitbox library with Block/Sphere/Cylinder queries, ping-clamped velocity prediction, and shared Heartbeat scheduling',
+    url: 'https://github.com/letikkk/letiks-hitbox-v2',
+    featured: true,
+  },
   {
     name: 'Utils',
     label: 'Utils',
@@ -247,25 +266,64 @@ export const STACK_GROUPS: StackGroup[] = [
   },
 ];
 
+export const RATE_TIERS: RateTier[] = [
+  {
+    id: 'hourly-retainer',
+    title: 'Hourly / Studio Retainer',
+    price: '$25 - $40',
+    cadence: 'per hour',
+    summary:
+      'Ongoing feature engineering, ECS or Roblox-TS refactors, and weekly sprints with agreed hour caps.',
+    highlight: true,
+  },
+  {
+    id: 'standalone-systems',
+    title: 'Standalone Systems',
+    price: 'From $150',
+    cadence: 'fixed scope',
+    summary:
+      'Combat, inventory, monetization, UI flows, or modular mechanics delivered ready to drop into your game.',
+  },
+  {
+    id: 'core-loops',
+    title: 'Full Core Game Loops',
+    price: 'From $600',
+    cadence: 'milestone based',
+    summary:
+      'End-to-end game architecture with ProfileStore persistence, Replica state sync, economy, and security.',
+  },
+];
+
 export const COMMISSION_TERMS = {
-  acceptedCurrencies: ['USD', 'Robux'],
+  acceptedCurrencies: ['USD (preferred)', 'Robux (DevEx rate)'],
+  robuxPolicy:
+    'Robux payments are converted at the DevEx rate ($0.0035/R$, tax covered), starting around 43K R$ for $150 systems.',
+  paymentStructure:
+    '50% upfront to book your slot, 50% after live test-place verification before final file or repo handoff. Weekly invoicing for ongoing studio retainers.',
+  deliveryStandards: [
+    'Delivered via clean Rojo + Git repository or structured .rbxm / .rbxl file',
+    'Live test-place demo or recorded walkthrough before final payment',
+    'Includes 2 minor revision rounds within the agreed written scope',
+  ],
   percentagePolicy:
-    'Percentage (%) deals are only considered if the game is already live and generating steady revenue.',
+    'Revenue share (%) is only considered alongside base pay or for live games with verified steady revenue.',
   outOfScope: [
     'Vehicles',
     'Advanced gun systems (simple guns are fine)',
+    'Unpaid percentage-only deals on unreleased games',
   ],
   briefChecklist: [
-    'Short summary of what you need scripted',
-    'Core mechanics / reference videos if any',
-    'Target timeline & budget (USD or Robux)',
+    'Short summary of the system or role you need filled',
+    'Stack preference (Luau, Roblox-TS, Rojo) and reference videos if any',
+    'Target timeline and budget (USD or Robux at DevEx rate)',
   ],
   noBareGreetingsNote:
-    'Avoid sending just "hi" or "hello" — sharing project details upfront gets a much faster reply.',
+    'Avoid bare "hi" or "hello" messages - sharing your scope, budget, and timeline upfront gets a much faster reply.',
 } as const;
 
-export const DISCORD_BRIEF_TEMPLATE = `Hi Letik! Looking to commission a script/system:
-Scope: [brief description of the system or feature]
-References: [links / game examples, if any]
-Payment: [USD / Robux]
+export const DISCORD_BRIEF_TEMPLATE = `Hi Letik! Looking to hire you for a Roblox system:
+Scope: [brief description of the system, features, or studio role]
+Stack: [Luau / Roblox-TS / Rojo / Studio]
+References: [links or videos, if any]
+Budget & Payment: [USD or Robux at DevEx rate]
 Timeline: [target deadline]`;

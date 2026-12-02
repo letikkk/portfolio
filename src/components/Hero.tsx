@@ -1,23 +1,14 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Check, Copy, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { handleSpotlightLeave, handleSpotlightMove } from '../utils/pointer';
 import { GitHubIcon } from './Icons';
-import type { BackgroundMode } from './InteractiveBackground';
 import { Magnetic } from './Magnetic';
 
 interface HeroProps {
   copiedHandle: boolean;
   onCopyHandle: () => void;
-  bgMode: BackgroundMode;
-  onChangeBgMode: (mode: BackgroundMode) => void;
 }
-
-const BG_MODES: { id: BackgroundMode; label: string }[] = [
-  { id: 'swarm', label: 'Swarm' },
-  { id: 'vectors', label: 'Vectors' },
-  { id: 'orbits', label: 'Orbits' },
-];
 
 function shouldAnimateCounter(): boolean {
   if (typeof window === 'undefined') {
@@ -32,7 +23,7 @@ function shouldAnimateCounter(): boolean {
   return !reduced && nativeObserver;
 }
 
-export function Hero({ copiedHandle, onCopyHandle, bgMode, onChangeBgMode }: HeroProps) {
+export function Hero({ copiedHandle, onCopyHandle }: HeroProps) {
   const [yearsCount, setYearsCount] = useState<number>(() =>
     shouldAnimateCounter() ? 0 : PROFILE.experienceYears,
   );
@@ -81,35 +72,6 @@ export function Hero({ copiedHandle, onCopyHandle, bgMode, onChangeBgMode }: Her
             </span>
             <span className="font-mono text-[#F3F5F8]">{PROFILE.timezone}</span>
           </div>
-
-          <div
-            className="inline-flex items-center gap-1 rounded-full border border-[#1D212B] bg-[#0D0F13]/80 p-1 text-xs backdrop-blur-md"
-            role="group"
-            aria-label="Interactive canvas mode"
-          >
-            <span className="hidden items-center gap-1 pl-2 pr-1 font-mono text-[11px] text-[#858FA3] sm:inline-flex">
-              <Sparkles className="h-3 w-3 text-[#38BDF8]" aria-hidden="true" />
-              <span>Field</span>
-            </span>
-            {BG_MODES.map((item) => {
-              const active = bgMode === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => onChangeBgMode(item.id)}
-                  className={`min-h-[32px] rounded-full px-3 py-1 font-mono text-[11px] transition-all duration-200 sm:min-h-0 sm:py-0.5 ${
-                    active
-                      ? 'bg-white/12 text-[#F3F5F8] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)]'
-                      : 'text-[#858FA3] hover:text-[#F3F5F8]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
         </div>
 
         <div
@@ -153,6 +115,19 @@ export function Hero({ copiedHandle, onCopyHandle, bgMode, onChangeBgMode }: Her
 
           <Magnetic strength={0.18}>
             <a
+              href="#commissions"
+              className="group inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-[#1D212B] bg-[#0D0F13]/85 px-4 py-2.5 text-sm font-medium text-[#F3F5F8] backdrop-blur-md transition-all duration-200 hover:border-[#38BDF8]/50 hover:bg-[#13161D] active:scale-[0.97]"
+            >
+              <span>Rates &amp; terms</span>
+              <ArrowUpRight
+                className="h-4 w-4 text-[#9CA3B2] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#38BDF8]"
+                aria-hidden="true"
+              />
+            </a>
+          </Magnetic>
+
+          <Magnetic strength={0.18}>
+            <a
               href="#work"
               className="group inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-[#1D212B] bg-[#0D0F13]/85 px-4 py-2.5 text-sm font-medium text-[#F3F5F8] backdrop-blur-md transition-all duration-200 hover:border-[#38BDF8]/50 hover:bg-[#13161D] active:scale-[0.97]"
             >
@@ -179,25 +154,6 @@ export function Hero({ copiedHandle, onCopyHandle, bgMode, onChangeBgMode }: Her
               />
             </a>
           </Magnetic>
-
-          <Magnetic strength={0.16}>
-            <a
-              href={PROFILE.boostyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-[#1D212B] bg-[#0D0F13]/85 px-4 py-2.5 text-sm font-medium text-[#F3F5F8] backdrop-blur-md transition-all duration-200 hover:border-[#38BDF8]/50 hover:bg-[#13161D] active:scale-[0.97]"
-            >
-              <span>Boosty</span>
-              <ArrowUpRight
-                className="h-3.5 w-3.5 text-[#858FA3] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#38BDF8]"
-                aria-hidden="true"
-              />
-            </a>
-          </Magnetic>
-
-          <span className="ml-1 hidden font-mono text-[11px] text-[#858FA3] lg:inline-block">
-            Move cursor · Click anywhere to pulse
-          </span>
         </div>
 
         <dl
@@ -229,8 +185,10 @@ export function Hero({ copiedHandle, onCopyHandle, bgMode, onChangeBgMode }: Her
             onPointerLeave={handleSpotlightLeave}
             className="spotlight-card rounded-lg border border-[#1D212B] bg-[#0D0F13]/80 px-5 py-4 backdrop-blur-md hover:-translate-y-0.5"
           >
-            <dt className="text-xs text-[#858FA3]">Rates accepted</dt>
-            <dd className="mt-1 font-mono text-xl font-medium text-[#F3F5F8]">USD / Robux</dd>
+            <dt className="text-xs text-[#858FA3]">Studio rate</dt>
+            <dd className="mt-1 font-mono text-xl font-medium text-[#F3F5F8]">
+              {PROFILE.hourlyRateLabel}
+            </dd>
           </div>
           <div
             onPointerMove={handleSpotlightMove}
@@ -238,7 +196,7 @@ export function Hero({ copiedHandle, onCopyHandle, bgMode, onChangeBgMode }: Her
             className="spotlight-card rounded-lg border border-[#1D212B] bg-[#0D0F13]/80 px-5 py-4 backdrop-blur-md hover:-translate-y-0.5"
           >
             <dt className="text-xs text-[#858FA3]">Code workflow</dt>
-            <dd className="mt-1 font-mono text-xl font-medium text-[#F3F5F8]">Rojo + Wally</dd>
+            <dd className="mt-1 font-mono text-xl font-medium text-[#F3F5F8]">Rojo + TS</dd>
           </div>
         </dl>
       </div>

@@ -86,25 +86,34 @@ export function StackSection() {
               </a>
             </div>
 
-            <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#1D212B] pt-4 sm:grid-cols-3">
+            <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#1D212B] pt-4 sm:grid-cols-2">
               {OPEN_SOURCE_REPOS.map((repo) => (
                 <a
                   key={repo.name}
                   href={repo.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col justify-between rounded-lg border border-[#1D212B] bg-[#07080A]/80 px-3.5 py-3 transition-all duration-200 hover:border-[#38BDF8]/50 hover:bg-[#0D141F]/60"
+                  className={`group flex flex-col justify-between rounded-lg border bg-[#07080A]/80 px-3.5 py-3 transition-all duration-200 hover:border-[#38BDF8]/50 hover:bg-[#0D141F]/60 ${
+                    repo.featured ? 'border-[#38BDF8]/35' : 'border-[#1D212B]'
+                  }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-medium text-[#F3F5F8] group-hover:text-[#38BDF8]">
-                      {repo.label}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-xs font-medium text-[#F3F5F8] group-hover:text-[#38BDF8]">
+                        {repo.label}
+                      </span>
+                      {repo.featured && (
+                        <span className="rounded border border-[#38BDF8]/35 bg-[#38BDF8]/10 px-1.5 py-0.5 font-mono text-[10px] text-[#38BDF8]">
+                          Featured
+                        </span>
+                      )}
+                    </div>
                     <ArrowUpRight
                       className="h-3.5 w-3.5 shrink-0 text-[#858FA3] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#38BDF8]"
                       aria-hidden="true"
                     />
                   </div>
-                  <p className="mt-1 text-xs text-[#858FA3]">{repo.description}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#858FA3]">{repo.description}</p>
                 </a>
               ))}
             </div>

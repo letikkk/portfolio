@@ -10,6 +10,7 @@ describe('Letik Portfolio App', () => {
     expect(screen.getAllByText(/full-stack roblox scripter/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('4 Years')).toBeInTheDocument();
     expect(screen.getByText('25M+')).toBeInTheDocument();
+    expect(screen.getByText('$25-$40/hr')).toBeInTheDocument();
     expect(screen.getByText(/commissions open/i)).toBeInTheDocument();
     expect(screen.getByText(/tycoon progression engine/i)).toBeInTheDocument();
     expect(screen.getByText(/melee combat & aoe vfx/i)).toBeInTheDocument();
@@ -64,20 +65,14 @@ describe('Letik Portfolio App', () => {
     expect(await screen.findByText(/brief template copied/i)).toBeInTheDocument();
   });
 
-  it('switches interactive canvas background modes', () => {
+  it('renders transparent studio pricing tiers and delivery terms', () => {
     render(<App />);
 
-    const swarmBtn = screen.getByRole('button', { name: 'Swarm' });
-    const vectorsBtn = screen.getByRole('button', { name: 'Vectors' });
-    const orbitsBtn = screen.getByRole('button', { name: 'Orbits' });
-
-    expect(swarmBtn).toHaveAttribute('aria-pressed', 'true');
-    fireEvent.click(vectorsBtn);
-    expect(vectorsBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(swarmBtn).toHaveAttribute('aria-pressed', 'false');
-
-    fireEvent.click(orbitsBtn);
-    expect(orbitsBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('$25 - $40')).toBeInTheDocument();
+    expect(screen.getByText('From $150')).toBeInTheDocument();
+    expect(screen.getByText('From $600')).toBeInTheDocument();
+    expect(screen.getByText(/50% upfront/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Swarm' })).not.toBeInTheDocument();
   });
 
   it('renders verified Roblox studio groups and GitHub open-source links', () => {
@@ -95,16 +90,18 @@ describe('Letik Portfolio App', () => {
       'href',
       'https://www.roblox.com/communities/452639438/Soy-Games#!/about',
     );
+    expect(screen.getByRole('link', { name: /letik's hitbox v2/i })).toHaveAttribute(
+      'href',
+      'https://github.com/letikkk/letiks-hitbox-v2',
+    );
     const githubLinks = screen.getAllByRole('link', { name: /github\.com\/letikkk/i });
     expect(githubLinks.length).toBeGreaterThanOrEqual(2);
     for (const link of githubLinks) {
       expect(link).toHaveAttribute('href', 'https://github.com/letikkk');
     }
     const boostyLinks = screen.getAllByRole('link', { name: /boosty/i });
-    expect(boostyLinks.length).toBeGreaterThanOrEqual(2);
-    for (const link of boostyLinks) {
-      expect(link).toHaveAttribute('href', 'https://boosty.to/letikcomms');
-    }
+    expect(boostyLinks).toHaveLength(1);
+    expect(boostyLinks[0]).toHaveAttribute('href', 'https://boosty.to/letikcomms');
   });
 
   it('scopes modal next/prev navigation to the active category filter', () => {
