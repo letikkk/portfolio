@@ -14,7 +14,8 @@ describe('Letik Portfolio App', () => {
     expect(screen.getByText(/commissions open/i)).toBeInTheDocument();
     expect(screen.getByText(/tycoon progression engine/i)).toBeInTheDocument();
     expect(screen.getByText(/melee combat & aoe vfx/i)).toBeInTheDocument();
-    expect(screen.getByText(/simulator economy & shop ui/i)).toBeInTheDocument();
+    expect(screen.getByText(/real-time pixelation post-processor/i)).toBeInTheDocument();
+    expect(screen.queryByText(/simulator economy & shop ui/i)).not.toBeInTheDocument();
     expect(screen.getByText(/real-time raycast pixel renderer/i)).toBeInTheDocument();
     expect(screen.getByText(/2d freehand drawing canvas/i)).toBeInTheDocument();
   });
@@ -23,6 +24,7 @@ describe('Letik Portfolio App', () => {
     render(<App />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Tech Demos' }));
+    expect(screen.getByText(/real-time pixelation post-processor/i)).toBeInTheDocument();
     expect(screen.getByText(/real-time raycast pixel renderer/i)).toBeInTheDocument();
     expect(screen.getByText(/2d freehand drawing canvas/i)).toBeInTheDocument();
     expect(screen.queryByText(/melee combat & aoe vfx/i)).not.toBeInTheDocument();
@@ -40,7 +42,7 @@ describe('Letik Portfolio App', () => {
     expect(dialog).toHaveTextContent(/custom weapon state machine/i);
 
     fireEvent.click(screen.getByRole('button', { name: /next project/i }));
-    expect(dialog).toHaveTextContent(/tycoon progression engine/i);
+    expect(dialog).toHaveTextContent(/real-time pixelation post-processor/i);
 
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -117,7 +119,10 @@ describe('Letik Portfolio App', () => {
     fireEvent.click(screen.getByRole('button', { name: /next project/i }));
     expect(dialog).toHaveTextContent(/2d freehand drawing canvas/i);
 
-    // Wraps back to Raycast instead of jumping outside Tech Demos
+    // Wraps back to Pixelated instead of jumping outside Tech Demos
+    fireEvent.click(screen.getByRole('button', { name: /next project/i }));
+    expect(dialog).toHaveTextContent(/real-time pixelation post-processor/i);
+
     fireEvent.click(screen.getByRole('button', { name: /next project/i }));
     expect(dialog).toHaveTextContent(/real-time raycast pixel renderer/i);
   });

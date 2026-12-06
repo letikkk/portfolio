@@ -49,6 +49,8 @@ describe('portfolio data contract', () => {
     expect(PROJECTS).toHaveLength(5);
     expect(PROJECTS[0].id).toBe('katana-combat');
     expect(PROJECTS[0].featured).toBe(true);
+    expect(PROJECTS[1].id).toBe('pixelated-post-processor');
+    expect(PROJECTS.some((project) => project.id === 'simulator-economy')).toBe(false);
     for (const project of PROJECTS) {
       expect(project.videoSrc).toMatch(/^\.\/videos\/[a-z0-9-]+\.mp4$/);
       expect(project.posterSrc).toMatch(/^\.\/posters\/[a-z0-9-]+\.webp$/);

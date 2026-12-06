@@ -156,6 +156,24 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['Combat', 'Hitboxes', 'Client-Server', 'VFX'],
   },
   {
+    id: 'pixelated-post-processor',
+    title: 'Real-Time Pixelation Post-Processor',
+    subtitle: 'Pixelated',
+    category: 'Tech Demos',
+    duration: '0:31',
+    videoSrc: './videos/pixelated-post-processor.mp4',
+    posterSrc: './posters/pixelated-post-processor.webp',
+    aspectRatio: 2.56,
+    summary:
+      'Live split-screen pixelation post-processing rendered through an EditableImage pixel buffer, paired with an interactive vertical wipe divider to compare pixelated output against native 3D.',
+    systems: [
+      'Real-time EditableImage pixel buffer updates synchronized to live camera motion',
+      'Interactive split-screen clip mask with draggable vertical comparison divider',
+      'Dynamic resolution downsampling preserving scene lighting, shadows, and avatars',
+    ],
+    tags: ['EditableImage', 'Post-Processing', 'Clip Mask', 'UI Systems'],
+  },
+  {
     id: 'tycoon-engine',
     title: 'Tycoon Progression Engine',
     subtitle: "Builder's Empire",
@@ -173,24 +191,6 @@ export const PROJECTS: ProjectItem[] = [
       'Custom Money & Rebirths leaderboard integration',
     ],
     tags: ['Luau', 'Tycoon Loop', 'ProximityPrompts', 'Replica'],
-  },
-  {
-    id: 'simulator-economy',
-    title: 'Simulator Economy & Shop UI',
-    subtitle: 'Eat a Brainrot',
-    category: 'Systems & UI',
-    duration: '0:47',
-    videoSrc: './videos/simulator-economy.mp4',
-    posterSrc: './posters/simulator-economy.webp',
-    aspectRatio: 2.22,
-    summary:
-      'Complete simulator monetization and progression suite: tool & Robux/Gamepass storefronts, timed boosts with active HUD countdowns, rebirth handling, and persistent player data.',
-    systems: [
-      'Modular ToolShop & Gamepass/Product purchase flow with toast feedback',
-      'Timed stat boosts with synchronized client countdown indicators',
-      'Rebirth reset loop backed by structured DataTemplate & DataManager',
-    ],
-    tags: ['ProfileStore', 'Monetization', 'Shop UI', 'Signals'],
   },
   {
     id: 'raycast-renderer',
